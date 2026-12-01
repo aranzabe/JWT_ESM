@@ -10,10 +10,10 @@ export const login =  (req, res = response) => {
         const conx = new Conexion();
         const u = conx.getUsuarioRegistrado(dni, clave)    
             .then( usu => {
-                console.log('Usuario correcto!  ' + usu[0].dni);
-                //const token = generarJWT(usu[0].dni)
-                const token = generarJWT_Roles(usu[0].dni, ['profe', 'alumno'])
-                // const token = generarJWT_Roles(usu[0].dni, ['profe'])
+                //console.log('Usuario correcto!  ' + usu[0].dni);
+                const token = generarJWT(usu[0].dni)
+                //const token = generarJWT_Roles(usu[0].dni, ['profe', 'alumno'])
+                //const token = generarJWT_Roles(usu[0].dni, ['alumno'])
                 console.log(usu)
                 console.log(token);
                 res.status(200).json({usu, token});
